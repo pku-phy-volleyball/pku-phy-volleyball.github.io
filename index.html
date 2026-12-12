@@ -1,37 +1,85 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <title>首页</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>北京大学物理学院排球队</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <nav class="navbar">
-    <div class="nav-logo">PHY VOLLEYBALL</div>
-    <ul class="nav-links">
-        <li><a href="index.html" class="active">首页</a></li>
+<header>
+  <nav class="wrap" aria-label="主导航">
+    <a class="brand" href="index.html"><img src="logo-black.webp" alt="队徽">PHY VOLLEYBALL</a>
+    <ul>
+        <li><a href="index.html" aria-current="page">首页</a></li>
         <li><a href="members.html">成员</a></li>
         <li><a href="training.html">训练</a></li>
+        <li><a href="results.html">战绩</a></li>
         <li><a href="funding.html">经费</a></li>
-        <li><a href="equipment.html"> 器材</a></li>
+        <li><a href="equipment.html">器材</a></li>
     </ul>
-    </nav>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-label="球队合影">
+    <div class="hero-photos">
+      <img src="figs-news/2026-5-27.webp" alt="五四球场晚霞下的队员合影" fetchpriority="high">
+      <img src="figs-news/2026-11-22-2.webp" alt="2026 年新生杯赛场上的队员合影" aria-hidden="true">
+    </div>
+    <div class="wrap">
+      <h1>北京大学<br>物理学院排球队</h1>
+      <a href="members.html">认识队员 <span aria-hidden="true">→</span></a>
+      <div class="hero-controls" hidden>
+        <button type="button" aria-label="查看五四球场合影" aria-pressed="true"></button>
+        <button type="button" aria-label="查看新生杯合影" aria-pressed="false"></button>
+        <button type="button" class="playback" aria-label="暂停轮播"></button>
+      </div>
+    </div>
+  </section>
+  <script>
+    const photos = document.querySelectorAll('.hero-photos img');
+    const controls = document.querySelector('.hero-controls');
+    const dots = controls.querySelectorAll('[aria-pressed]');
+    const playback = controls.querySelector('.playback');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let playing = !reducedMotion.matches;
+    let current = 0;
+    let timer;
 
-<p style="text-align: center; font-size: 20px;">
-    这里是<a href="https://www.pku.edu.cn/">北京大学</a><a href="https://www.phy.pku.edu.cn/">物理学院</a>排球队的主页
-</p>
+    function showPhoto(index) {
+      current = index;
+      photos.forEach((photo, i) => {
+        photo.setAttribute('aria-hidden', i !== current);
+        dots[i].setAttribute('aria-pressed', i === current);
+      });
+    }
 
-<div style="text-align: center;">
-    <img src="./logo-black.webp" alt="队徽" width="300">
-    <p>队徽（由祁海心设计）</p>
-</div>
+    function setPlayback(enabled) {
+      playing = enabled;
+      clearInterval(timer);
+      playback.setAttribute('aria-label', playing ? '暂停轮播' : '播放轮播');
+      playback.textContent = playing ? 'Ⅱ' : '▶';
+      if (playing && !document.hidden) {
+        timer = setInterval(() => showPhoto((current + 1) % photos.length), 12000);
+      }
+    }
 
-<p style="font-size:100px">
-</p>
-<div class="news-list">
+    dots.forEach((dot, index) => dot.addEventListener('click', () => {
+      showPhoto(index);
+      setPlayback(false);
+    }));
+    playback.addEventListener('click', () => setPlayback(!playing));
+    document.addEventListener('visibilitychange', () => setPlayback(playing));
+    reducedMotion.addEventListener('change', () => setPlayback(false));
+    controls.hidden = false;
+    setPlayback(playing);
+  </script>
+
+  <section class="wrap news">
+    <h2>球队动态</h2>
   <article class="news-item">
     <div class="news-header">
-      <h2 class="news-title">物院排球队势如破竹</h2>
+      <h3 class="news-title">物院排球队势如破竹</h3>
       <span class="news-date">2026-11-22</span>
       <span class="news-tag">新生杯</span>
     </div>
@@ -39,15 +87,13 @@
       物院排球队在 2026 新生杯联赛组中挺进四强，在女子组中获得八强。
     </p>
     <div class="news-photos">
-      <img src="figs-news/2026-11-22-1.webp" class="news-photo" alt="2026-11-22-1">
-      <img src="figs-news/2026-11-22-2.webp" class="news-photo" alt="2026-11-22-2">
+      <a href="figs-news/2026-11-22-1.webp"><img src="figs-news/2026-11-22-1.webp" loading="lazy" alt="新生杯比赛照片 2026-11-22-1"></a>
+      <a href="figs-news/2026-11-22-2.webp"><img src="figs-news/2026-11-22-2.webp" loading="lazy" alt="新生杯比赛照片 2026-11-22-2"></a>
     </div>
   </article>
-</div>
-<div class="news-list">
   <article class="news-item">
     <div class="news-header">
-      <h2 class="news-title">2026 新生杯联赛组首战告捷</h2>
+      <h3 class="news-title">2026 新生杯联赛组首战告捷</h3>
       <span class="news-date">2026-10-18</span>
       <span class="news-tag">新生杯</span>
     </div>
@@ -55,14 +101,12 @@
       物院排球队在 2026 新生杯联赛组首战中以 2:0 战胜了马院。
     </p>
     <div class="news-photos">
-      <img src="figs-news/2026-10-18.webp" class="news-photo" alt="2026-10-18">
+      <a href="figs-news/2026-10-18.webp"><img src="figs-news/2026-10-18.webp" loading="lazy" alt="新生杯比赛照片 2026-10-18"></a>
     </div>
   </article>
-</div>
-<div class="news-list">
   <article class="news-item">
     <div class="news-header">
-      <h2 class="news-title">2026 级第一次训练</h2>
+      <h3 class="news-title">2026 级第一次训练</h3>
       <span class="news-date">2026-08-31</span>
       <span class="news-tag">训练</span>
     </div>
@@ -70,16 +114,14 @@
       物院男排 2026 级新生第一次训练! 欢迎加入!
     </p>
     <div class="news-photos">
-      <img src="figs-news/2026-08-31-1.webp" class="news-photo" alt="2026-08-31-1">
-      <img src="figs-news/2026-08-31-2.webp" class="news-photo" alt="2026-08-31-2">
-      <img src="figs-news/2026-08-31-3.webp" class="news-photo" alt="2026-08-31-3">
+      <a href="figs-news/2026-08-31-1.webp"><img src="figs-news/2026-08-31-1.webp" loading="lazy" alt="2026 级首次训练合影"></a>
+      <a href="figs-news/2026-08-31-2.webp"><img src="figs-news/2026-08-31-2.webp" loading="lazy" alt="队员在场内练习传球"></a>
+      <a href="figs-news/2026-08-31-3.webp"><img src="figs-news/2026-08-31-3.webp" loading="lazy" alt="队员在网前练习"></a>
     </div>
   </article>
-</div>
-<div class="news-list">
   <article class="news-item">
     <div class="news-header">
-      <h2 class="news-title">物院男排队长换届</h2>
+      <h3 class="news-title">物院男排队长换届</h3>
       <span class="news-date">2026-07-19</span>
       <span class="news-tag">组织</span>
     </div>
@@ -87,11 +129,9 @@
       男队新一年度的队长将由黄一田同学担任。
     </p>
   </article>
-</div>
-<div class="news-list">
   <article class="news-item">
     <div class="news-header">
-      <h2 class="news-title">物院女排队长换届</h2>
+      <h3 class="news-title">物院女排队长换届</h3>
       <span class="news-date">2026-07-11</span>
       <span class="news-tag">组织</span>
     </div>
@@ -99,12 +139,10 @@
       女队新一年度的队长将由黄张铃同学担任。
     </p>
   </article>
-</div>
 
-<div class="news-list">
   <article class="news-item">
     <div class="news-header">
-      <h2 class="news-title">2026 滚蛋杯</h2>
+      <h3 class="news-title">2026 滚蛋杯</h3>
       <span class="news-date">2026-07-02</span>
       <span class="news-tag">燕园情 千千结</span>
     </div>
@@ -112,16 +150,14 @@
       在邱德拔最后打一场快乐野球，送别物院排球队的四位毕业生！
     </p>
     <div class="news-photos">
-      <img src="figs-news/2026-07-02-1.webp" class="news-photo" alt="2026-07-02-1">
-      <img src="figs-news/2026-07-02-2.webp" class="news-photo" alt="2026-07-02-2">
+      <a href="figs-news/2026-07-02-1.webp"><img src="figs-news/2026-07-02-1.webp" loading="lazy" alt="滚蛋杯毕业合影（一）"></a>
+      <a href="figs-news/2026-07-02-2.webp"><img src="figs-news/2026-07-02-2.webp" loading="lazy" alt="滚蛋杯毕业合影（二）"></a>
     </div>
   </article>
-</div>
 
-<div class="news-list">
   <article class="news-item">
     <div class="news-header">
-      <h2 class="news-title">晚饭团建</h2>
+      <h3 class="news-title">晚饭团建</h3>
       <span class="news-date">2026-06-30</span>
       <span class="news-tag">团建</span>
     </div>
@@ -129,12 +165,10 @@
       男队在成府路上的新疆美食团建。
     </p>
   </article>
-</div>
 
-<div class="news-list">
   <article class="news-item">
     <div class="news-header">
-      <h2 class="news-title">2026 北大杯结束</h2>
+      <h3 class="news-title">2026 北大杯结束</h3>
       <span class="news-date">2026-06-07</span>
       <span class="news-tag">比赛</span>
     </div>
@@ -142,12 +176,10 @@
       物院男排和女排的 2026 年北大杯比赛正式结束！物院男排在甲组排位第九，在升降级比赛中以 3:1 战胜了外院男排，保住了甲组席位！物院女排在甲组排位第十，在升降级比赛中不敌经济女排，明年将从女子乙组重新出发！
     </p>
   </article>
-</div>
 
-<div class="news-list">
   <article class="news-item">
     <div class="news-header">
-      <h2 class="news-title">当训练遇上五四晚霞</h2>
+      <h3 class="news-title">当训练遇上五四晚霞</h3>
       <span class="news-date">2026-05-27</span>
       <span class="news-tag">训练</span>
     </div>
@@ -155,10 +187,14 @@
       普通的周中训练。
     </p>
     <div class="news-photos">
-      <img src="figs-news/2026-5-27.webp" class="news-photo" alt="2026-05-27">
+      <a href="figs-news/2026-5-27.webp"><img src="figs-news/2026-5-27.webp" loading="lazy" alt="五四球场晚霞下的队员合影"></a>
     </div>
   </article>
-</div>
-
+  </section>
+</main>
+<footer class="wrap">
+  <span><a href="https://www.pku.edu.cn/">北京大学</a> · <a href="https://www.phy.pku.edu.cn/">物理学院</a>排球队</span>
+  <span>队徽设计：祁海心</span>
+</footer>
 </body>
 </html>

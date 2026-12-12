@@ -1,26 +1,27 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <title>器材</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>器材清单 · 北京大学物理学院排球队</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <nav class="navbar">
-    <div class="nav-logo">PHY VOLLEYBALL</div>
-    <ul class="nav-links">
+<header>
+  <nav class="wrap" aria-label="主导航">
+    <a class="brand" href="index.html"><img src="logo-black.webp" alt="队徽">PHY VOLLEYBALL</a>
+    <ul>
         <li><a href="index.html">首页</a></li>
         <li><a href="members.html">成员</a></li>
         <li><a href="training.html">训练</a></li>
-        <li><a href="funding.html"> 经费</a></li>
-        <li><a href="equipment.html" class="active"> 器材</a></li>
+        <li><a href="results.html">战绩</a></li>
+        <li><a href="funding.html">经费</a></li>
+        <li><a href="equipment.html" aria-current="page">器材</a></li>
     </ul>
-    </nav>
-
-<p>
-
-</p>
-
+  </nav>
+</header>
+<main class="wrap page">
+  <h1>器材清单</h1>
 <table class="equipment-table">
   <thead>
     <tr>
@@ -32,21 +33,25 @@
   <tbody>
     <tr>
       <td>Star VB315-34</td>
-      <td><img src="/figs-others/VB315-34.webp" alt="VB315-34" class="equipment-photo"></td>
+      <td><img src="figs-others/VB315-34.webp" alt="Star VB315-34" loading="lazy" class="equipment-photo"></td>
       <td>8</td>
     </tr>
     <tr>
       <td>折叠式排球推车</td>
-      <td><img src="/figs-others/trolley.webp" alt="trolley" class="equipment-photo"></td>
+      <td><!-- figs-others/trolley.webp --><span class="missing">暂无照片</span></td>
       <td>1</td>
     </tr>
     <tr>
       <td>球袋</td>
-      <td><img src="/figs-others/bag.webp" alt="bag" class="equipment-photo"></td>
+      <td><!-- figs-others/bag.webp --><span class="missing">暂无照片</span></td>
       <td>1</td>
     </tr>
   </tbody>
 </table>
-
+</main>
+<footer class="wrap">
+  <span><a href="https://www.pku.edu.cn/">北京大学</a> · <a href="https://www.phy.pku.edu.cn/">物理学院</a>排球队</span>
+  <span>队徽设计：祁海心</span>
+</footer>
 </body>
 </html>
