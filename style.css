@@ -118,7 +118,20 @@ footer {
 .news-body { color: #435653; margin-top: 8px; }
 .news-photos { display: flex; gap: 12px; margin-top: 18px; }
 .news-photos a { flex: 1; max-width: 520px; }
-.news-photos img { width: 100%; display: block; border-radius: 6px; }
+.news-photos img { width: 100%; height: auto; display: block; border-radius: 6px; }
+.story-link { color: var(--accent); font-weight: 600; }
+.story-link:hover { text-decoration: underline; }
+.news-item .story-link { display: inline-block; margin-top: 10px; }
+
+/* 赛事总结 */
+.story { max-width: 740px; }
+.story time, .story figcaption { color: var(--muted); font-size: 14px; }
+.story h1 { margin: 8px 0 22px; }
+.story p { line-height: 1.95; margin-bottom: 1em; }
+.story figure { margin: 28px 0; }
+.story .serve-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.story img { width: 100%; height: auto; display: block; border-radius: 6px; }
+.story figcaption { margin-top: 6px; text-align: center; }
 
 /* 内页 */
 .page { padding-block: 44px 72px; min-height: calc(100vh - 180px); }
@@ -176,6 +189,7 @@ tbody tr:hover { background: #f8fbfa; }
 .matches .news-tag { vertical-align: middle; margin-left: 6px; }
 .matches[open] { padding-bottom: 14px; }
 .matches p, .matches time { color: var(--muted); }
+.matches p[id] { scroll-margin-top: 80px; }
 .matches ul { margin: 16px 0 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
 .matches li {
   display: grid;
